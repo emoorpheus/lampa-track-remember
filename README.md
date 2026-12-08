@@ -1,36 +1,86 @@
-# Lampa Track & Subtitles Remember (`track_remember.js`)
+<h1 align="center">Lampa Track & Subtitles Remember</h1>
 
-Плагин для **Lampa** (включая LG webOS 24 / Luna IPC, HTML5 video и HLS/DASH онлайн-балансеры), который автоматически запоминает выбранную пользователем аудиодорожку (озвучку) и субтитры (включая состояние «Отключено») и применяет их на следующих сериях сериала.
+<p align="center">
+  <b>Lampa plugin that automatically remembers your selected audio track and subtitles across episodes</b><br>
+  Supports LG webOS Luna IPC, HTML5 video, TorrServer (MKV/MP4), and HLS/DASH multi-audio online balancers.
+</p>
 
-## Возможности
+<p align="center">
+  <a href="https://github.com/emoorpheus/lampa-track-remember/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.0-14B8A6.svg?style=flat-square" alt="Latest Release" /></a>
+  <img src="https://img.shields.io/badge/Lampa-webOS%20%7C%20HTML5%20%7C%20HLS%2FDASH-brightgreen.svg?style=flat-square" alt="Supported Platforms" />
+  <img src="https://img.shields.io/badge/JS-ES5%20Compatible-blue.svg?style=flat-square" alt="ES5 Compatible" />
+  <img src="https://img.shields.io/badge/lang-English%20%7C%20%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-orange.svg?style=flat-square" alt="Languages" />
+</p>
 
-- **LG webOS Luna IPC:** корректно обрабатывает пересоздание `<video>` (`reset_continue`), синхронизируется с `PlayerVideo.setParams` (устраняет конфликт с `subtitles_start` и баг «двух галочек») и подтверждает аппаратное переключение на старте воспроизведения (`timeupdate` / `playing`) с ограничением числа попыток.
-- **Торренты (TorrServer) и онлайн-балансеры (HLS/DASH/HTML5):** работает как с нативными потоками контейнеров (MKV/MP4), так и с `blob:` / `.m3u8` / `.mpd` потоками.
-- **Умное сопоставление дорожек:** учитывает студию озвучки, название, язык, каналы (5.1/2.0), кодек и индекс; переводы подтягиваются из `PlayerPanel.setTranslate` и `PlayerPanel.updateTranslate`.
-- **Настройки в интерфейсе Lampa:** раздел *«Запоминание дорожек»* (вкл/выкл аудио, субтитров, язык по умолчанию, уведомления, очистка истории).
-- **ES5-совместимость:** работает на старых и новых WebKit/Chromium движках Smart TV.
+<p align="center">
+  <a href="README.ru.md"><b>🇷🇺 Читать документацию на русском языке</b></a>
+</p>
 
-## Установка (Lampac)
+---
 
-1. Скопируйте `track_remember.js` в `/opt/lampac/wwwroot/plugins/track_remember.js`.
-2. Подключите плагин в `/opt/lampac/init.conf` (в `customPlugins`):
-   ```json
-   {
-     "name": "Запоминание дорожек и субтитров",
-     "url": "{localhost}/plugins/track_remember.js?v=1.0.0",
-     "status": 1
-   }
-   ```
+## 🌟 Overview
 
-## Тестирование и деплой
+**Lampa Track & Subtitles Remember** (`track_remember.js`) is a plugin for the [Lampa](https://github.com/yumata/lampa) media center that remembers the audio track (voiceover/dub) and subtitle track (including the "Off" state) you select and automatically restores them on subsequent episodes of a series.
+
+---
+
+## ✨ Features
+
+- 📺 **LG webOS Luna IPC Support**: Properly handles `<video>` element recreation (`reset_continue`), synchronizes with `PlayerVideo.setParams` (eliminating conflicts with `subtitles_start` and the "double checkmark" UI bug), and verifies hardware track switching on playback start (`timeupdate` / `playing`) with bounded retry attempts.
+- 🎬 **Torrents (TorrServer) & Online Balancers (HLS/DASH/HTML5)**: Works with both native container streams (MKV/MP4) and `blob:` / `.m3u8` / `.mpd` streams.
+- 🎯 **Smart Track Matching**: Matches tracks by voiceover studio, track title, language, audio channels (`5.1`/`2.0`), codec, and track index; pulls translation metadata from `PlayerPanel.setTranslate` and `PlayerPanel.updateTranslate`.
+- 🎛️ **Built-in Lampa Settings**: Dedicated *Track Remember* (*«Запоминание дорожек»*) settings section with toggles for audio, subtitles, default language, notifications, and history clearing.
+- 🧩 **ES5 Compatible**: Runs reliably on both legacy and modern Smart TV WebKit/Chromium engines with zero external dependencies.
+
+---
+
+## 🚀 Installation (Lampac)
+
+1. Copy `track_remember.js` to `/opt/lampac/wwwroot/plugins/track_remember.js`.
+2. Register the plugin in `/opt/lampac/init.conf` inside `customPlugins`:
+
+```json
+{
+  "name": "Запоминание дорожек и субтитров",
+  "url": "{localhost}/plugins/track_remember.js?v=1.0.0",
+  "status": 1
+}
+```
+
+---
+
+## 🎛️ Settings
+
+In Lampa, open **Settings → Track Remember** (*«Запоминание дорожек»*):
+
+| Setting | Default | Description |
+|---|---|---|
+| `track_remember_enabled` | `true` | Enable/disable remembering audio tracks |
+| `track_remember_subs` | `true` | Enable/disable remembering subtitles (including "Off") |
+| `track_remember_default_lang` | `ru` | Fallback default audio language |
+| `track_remember_notify` | `true` | Show notifications when tracks are restored |
+| `track_remember_clear` | — | Clear saved track history |
+
+---
+
+## 🛠️ Testing & Deployment
+
+**Requirements:** Node.js 18+.
 
 ```bash
-# Проверка синтаксиса
+# Syntax check
 node -c track_remember.js
 
-# Запуск unit-тестов (Node.js 18+)
+# Run unit tests (Node.js 18+)
 node --test tests/track_remember.test.js
 
-# Деплой на homelab
+# Deploy to homelab
 SSH_KEY="/path/to/id_ed25519" ./scripts/deploy.sh
 ```
+
+---
+
+## 📜 Credits & Disclaimer
+
+- Created by [emoorpheus](https://github.com/emoorpheus) for the [Lampa](https://github.com/yumata/lampa) media center.
+- *Disclaimer:* This is an independent community plugin and is not affiliated with or endorsed by the authors of Lampa, Lampac, TorrServer, or LG Electronics.
