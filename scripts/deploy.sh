@@ -4,10 +4,27 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PLUGIN_FILE="${ROOT_DIR}/track_remember.js"
 
-if [[ -f "${ROOT_DIR}/.env.deploy" ]]; then
-    # shellcheck disable=SC1091
-    source "${ROOT_DIR}/.env.deploy"
+CLI_HOMELAB_HOST="${HOMELAB_HOST-__UNSET__}"
+CLI_HOMELAB_PORT="${HOMELAB_PORT-__UNSET__}"
+CLI_HOMELAB_USER="${HOMELAB_USER-__UNSET__}"
+CLI_SSH_KEY="${SSH_KEY-__UNSET__}"
+CLI_LAMPAC_DIR="${LAMPAC_DIR-__UNSET__}"
+CLI_REMOTE_PLUGIN_DIR="${REMOTE_PLUGIN_DIR-__UNSET__}"
+CLI_HEALTHCHECK_URL="${LAMPAC_HEALTHCHECK_URL-__UNSET__}"
+
+ENV_FILE="${DEPLOY_ENV_FILE:-${ROOT_DIR}/.env.deploy}"
+if [[ -n "${ENV_FILE}" && -f "${ENV_FILE}" ]]; then
+    # shellcheck disable=SC1090
+    source "${ENV_FILE}"
 fi
+
+[[ "${CLI_HOMELAB_HOST}" != "__UNSET__" ]] && HOMELAB_HOST="${CLI_HOMELAB_HOST}"
+[[ "${CLI_HOMELAB_PORT}" != "__UNSET__" ]] && HOMELAB_PORT="${CLI_HOMELAB_PORT}"
+[[ "${CLI_HOMELAB_USER}" != "__UNSET__" ]] && HOMELAB_USER="${CLI_HOMELAB_USER}"
+[[ "${CLI_SSH_KEY}" != "__UNSET__" ]] && SSH_KEY="${CLI_SSH_KEY}"
+[[ "${CLI_LAMPAC_DIR}" != "__UNSET__" ]] && LAMPAC_DIR="${CLI_LAMPAC_DIR}"
+[[ "${CLI_REMOTE_PLUGIN_DIR}" != "__UNSET__" ]] && REMOTE_PLUGIN_DIR="${CLI_REMOTE_PLUGIN_DIR}"
+[[ "${CLI_HEALTHCHECK_URL}" != "__UNSET__" ]] && LAMPAC_HEALTHCHECK_URL="${CLI_HEALTHCHECK_URL}"
 
 HOST="${HOMELAB_HOST:-}"
 PORT="${HOMELAB_PORT:-22}"

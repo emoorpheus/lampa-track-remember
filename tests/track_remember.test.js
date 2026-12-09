@@ -974,9 +974,11 @@ test('TR-10: scripts/deploy.sh local deploy backs up init.conf, tolerates missin
         const deployScript = path.join(__dirname, '..', 'scripts', 'deploy.sh');
         execFileSync('bash', [deployScript], {
             env: Object.assign({}, process.env, {
+                DEPLOY_ENV_FILE: '',
                 HOMELAB_HOST: '',
                 LAMPAC_DIR: lampacDir,
                 REMOTE_PLUGIN_DIR: pluginsDir,
+                LAMPAC_HEALTHCHECK_URL: '',
                 SKIP_DEPLOY_TESTS: '1'
             }),
             stdio: 'pipe'
