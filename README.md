@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/emoorpheus/lampa-track-remember/releases/latest"><img src="https://img.shields.io/badge/release-v1.1.0-14B8A6.svg?style=flat-square" alt="Latest Release" /></a>
+  <a href="https://github.com/emoorpheus/lampa-track-remember/releases/latest"><img src="https://img.shields.io/github/v/release/emoorpheus/lampa-track-remember?style=flat-square&color=14B8A6" alt="Latest Release" /></a>
   <a href="https://github.com/emoorpheus/lampa-track-remember/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/emoorpheus/lampa-track-remember/ci.yml?style=flat-square&label=CI" alt="CI" /></a>
   <img src="https://img.shields.io/badge/Lampa-webOS%20%7C%20Android%20TV%20%7C%20Tizen%20%7C%20HTML5-brightgreen.svg?style=flat-square" alt="Supported Platforms" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square" alt="License" /></a>
@@ -303,7 +303,7 @@ completely, self-host `track_remember.js` on your own server via a LAN IP addres
 **Requirements:** Node.js 18+ (zero npm dependencies).
 
 ```sh
-npm test         # run all 31 unit & integration tests (~90 ms, deterministic virtual timers)
+npm test         # run all 31 unit & integration tests (deterministic virtual timers)
 npm run check    # JS & Bash syntax check + unit tests + private data scan (tools/check-publish.js --strict)
 
 # Deploy to your Lampac host (configure .env.deploy from .env.example first)

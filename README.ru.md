@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/emoorpheus/lampa-track-remember/releases/latest"><img src="https://img.shields.io/badge/%D1%80%D0%B5%D0%BB%D0%B8%D0%B7-v1.1.0-14B8A6.svg?style=flat-square" alt="Последний релиз" /></a>
+  <a href="https://github.com/emoorpheus/lampa-track-remember/releases/latest"><img src="https://img.shields.io/github/v/release/emoorpheus/lampa-track-remember?style=flat-square&color=14B8A6" alt="Последний релиз" /></a>
   <a href="https://github.com/emoorpheus/lampa-track-remember/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/emoorpheus/lampa-track-remember/ci.yml?style=flat-square&label=CI" alt="CI" /></a>
   <img src="https://img.shields.io/badge/Lampa-webOS%20%7C%20Android%20TV%20%7C%20Tizen%20%7C%20HTML5-brightgreen.svg?style=flat-square" alt="Поддерживаемые платформы" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-blue.svg?style=flat-square" alt="Лицензия" /></a>
@@ -300,7 +300,7 @@ jsDelivr), функция `addPluginParams` в Lampa добавляет к за�
 **Требования:** Node.js 18+ (0 внешних npm-зависимостей).
 
 ```sh
-npm test         # запуск всех 31 unit- и интеграционных тестов (~90 мс, виртуальные таймеры)
+npm test         # запуск всех 31 unit- и интеграционных тестов (виртуальные таймеры)
 npm run check    # проверка синтаксиса JS/Bash + тесты + сканер приватных данных (tools/check-publish.js --strict)
 
 # Деплой на свой сервер Lampac (предварительно настройте .env.deploy из .env.example)
